@@ -3,7 +3,8 @@ function model=fit_task4_fmrvr_peak(X,Y,options)
 if nargin<3, options=struct; end
 defaults=struct('output_rank',20,'center_count',80,'width_factors',[.5 1 2], ...
     'max_iterations',400,'tolerance',.05,'seed',20260830, ...
-    'scale_normalize',false,'scale_column',16,'target_transform',"log1p");
+    'scale_normalize',false,'scale_column',16,'pga_column',[], ...
+    'time_column',[],'target_transform',"log1p");
 names=fieldnames(defaults);
 for k=1:numel(names)
     if ~isfield(options,names{k}), options.(names{k})=defaults.(names{k}); end
@@ -11,6 +12,20 @@ end
 X=double(X); Y=double(Y);
 assert(all(isfinite(X),'all')&&all(isfinite(Y),'all')&&all(Y>=0,'all'));
 model.target_max=max(Y,[],1);
+model.input_min=min(X,[],1);
+model.input_max=max(X,[],1);
+if ~isempty(options.pga_column)&&~isempty(options.time_column)
+    levels=unique(X(:,options.scale_column));model.support_scale_levels=levels;
+    model.support_pga_min=zeros(size(levels));model.support_pga_max=zeros(size(levels));
+    model.support_time_min=zeros(size(levels));model.support_time_max=zeros(size(levels));
+    for k=1:numel(levels)
+        rows=X(:,options.scale_column)==levels(k);
+        model.support_pga_min(k)=min(X(rows,options.pga_column));
+        model.support_pga_max(k)=max(X(rows,options.pga_column));
+        model.support_time_min(k)=min(X(rows,options.time_column));
+        model.support_time_max(k)=max(X(rows,options.time_column));
+    end
+end
 
 model.x_location=mean(X,1); model.x_scale=std(X,0,1);
 model.x_scale(model.x_scale<=1e-12)=1;
@@ -33,6 +48,7 @@ if model.scale_normalize
     end
 end
 normalizedY=Y./max(scaleTrend,eps);
+model.normalized_target_max=max(normalizedY,[],1);
 model.target_scale=median(normalizedY,1); fallback=mean(normalizedY,1);
 bad=model.target_scale<=1e-12; model.target_scale(bad)=fallback(bad);
 model.target_scale(model.target_scale<=1e-12)=1;

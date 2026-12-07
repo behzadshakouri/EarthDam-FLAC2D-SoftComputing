@@ -1,0 +1,2 @@
+single_record_median_s,single_record_p25_s,single_record_p75_s,batch_median_s,batch_amortized_s_per_record,batch_records,rows_per_record,scope
+0.0280961,0.02101685,0.0450396,2.1744201,0.014496134,150,100,"Includes model transforms, inverse target transform, clipping/capping, and cumulative-envelope projection; excludes disk I/O and FLAC2D feature extraction."

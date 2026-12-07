@@ -20,8 +20,8 @@ for response=1:7
         'LineWidth',.65, ...
         'DisplayName',symbols{response});
 end
-xlabel(ax,'Normalized standard deviation');
-xlim(ax,[0 1.62]);ylim(ax,[0 1.16]);
+xlabel(ax,'Normalized standard deviation \times correlation');
+xlim(ax,[0 1.12]);ylim(ax,[0 1.12]);
 set(ax,'FontName','Arial','FontSize',10.5,'TickDir','out','YTick',[], ...
     'Box','off','XGrid','off','YGrid','off','LineWidth',.8);
 legend(ax,'Location','southoutside','NumColumns',4,'Interpreter','tex', ...
@@ -32,18 +32,18 @@ end
 
 function draw_reference(ax)
 theta=linspace(0,pi/2,240);
-outerRadius=1.5;
-for radius=[.5 1 1.5]
-    plot(ax,radius*cos(theta),radius*sin(theta),'-','Color',[.82 .82 .82], ...
-        'LineWidth',.65,'HandleVisibility','off');
+outerRadius=1.08;
+for radius=[.5 .75 1]
+    plot(ax,radius*cos(theta),radius*sin(theta),'-','Color',[.68 .68 .68], ...
+        'LineWidth',.9,'HandleVisibility','off');
 end
 correlations=[.7 .8 .9 .95 .99 1];
 for rho=correlations
     angle=acos(rho);
     plot(ax,[0 outerRadius*cos(angle)],[0 outerRadius*sin(angle)],':', ...
-        'Color',[.78 .78 .78],'LineWidth',.65,'HandleVisibility','off');
+        'Color',[.72 .72 .72],'LineWidth',.8,'HandleVisibility','off');
     if rho>0
-        text(ax,1.535*cos(angle),1.535*sin(angle),sprintf('%.2g',rho), ...
+        text(ax,1.105*cos(angle),1.105*sin(angle),sprintf('%.2g',rho), ...
             'FontName','Arial','FontSize',8.5,'HorizontalAlignment','center', ...
             'VerticalAlignment','middle','Rotation',angle*180/pi-90,'Color',[.25 .25 .25]);
     end

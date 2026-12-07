@@ -23,6 +23,11 @@ Primary time-resolved evidence:
   column is retained only for traceability;
 - `compact_pointwise_fmrvr_split_assignments.csv`: exact development/test
   membership for all 150 records in every outer split;
+- `engineering_rank_stability.csv`: descriptive motion-ranking and
+  critical-point accuracy across the ten outer splits. Regenerate it from
+  `reviewer_ranking_critical_point_by_family_split.csv` with
+  `analysis/audit_engineering_rank_stability.py`. Overlapping held-out splits
+  are not independent confidence-interval replications.
 
 The validated database contains 15,000 rows (150 records times 100 normalized
 time samples), 33 predictors, and 70 positive, nondecreasing response-envelope

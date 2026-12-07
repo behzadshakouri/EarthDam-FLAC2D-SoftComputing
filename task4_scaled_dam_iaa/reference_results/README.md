@@ -1,5 +1,16 @@
 # Reference results
 
+The files in this directory preserve the submitted 17-predictor baseline.
+They are retained for provenance and must not be mistaken for the later
+time-aware revision evidence under `revision_20261201/`.
+
+The `revision_20261201/` subdirectory is the compact, source-controlled
+evidence package for the 18-predictor revision workflow. It contains the
+accepted ten-split validation summaries, split assignments, scale audit,
+matched quadratic and single-output benchmarks, leave-one-scale-out
+diagnostics, timing, and post-processing checks. Large MAT checkpoints and
+complete prediction arrays remain under the ignored `results/` tree.
+
 This directory contains compact Task 4 evidence suitable for source control.
 Raw databases, complete prediction arrays, and trained model MAT files remain
 ignored.

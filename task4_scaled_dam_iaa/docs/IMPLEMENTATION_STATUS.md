@@ -13,8 +13,8 @@ Implemented:
 - separate raw-prefix and screened-domain usability reporting.
 - native-history preparation that preserves ordinary finite early endings and
   carries only explicit failure sentinels to the 20 s analysis boundary;
-- a combined 750-record, four-scale data set with 17 predictors (14 material
-  variables, water level, running PGA, and scale), 70 positive
+- a combined 750-record, four-scale data set with 18 predictors (14 material
+  variables, water level, running PGA, scale, and elapsed time), 70 positive
   nondecreasing response envelopes, and response-specific admissibility masks;
 - ten multi-output FMRVR models, one per monitoring point, each jointly
   predicting the seven local response quantities;
@@ -29,26 +29,27 @@ Implemented:
 
 Validated production finding:
 
-- Across ten record-level, scale-stratified outer splits, the multi-output
-  FMRVR system gives mean R2 = 0.8842 +/- 0.0042 across the 67 nonconstant
-  outputs. Mean median R2 is 0.8846; on average, about 57 outputs exceed R2 =
-  0.8 and 26 exceed 0.9.
-- Training the ten point models takes 51.5 s on average. After five warmups,
-  the median of 100 measured full all-70 predictions is 1.198 s for 150
-  held-out records, or 0.00799 s per record.
-- Earlier comparator pilots used the superseded exploratory predictor matrix
-  and cannot be compared with this 17-predictor production result. They are
-  therefore excluded from algorithm-ranking claims.
+- Across ten record-level, scale-stratified outer splits, the revised
+  multi-output FMRVR system gives mean R2 = 0.8997 +/- 0.0028 across the 67
+  nonconstant outputs. Mean median R2 is 0.8988; on average, about 61 outputs
+  exceed R2 = 0.8 and 32 exceed 0.9. Mean nRMSE and nMAE are 0.0518 and 0.0344.
+- Training the ten point models takes 76.9 s on average. Direct evaluation of
+  one 100-row record takes a median 28.1 ms; a 150-record batch takes 2.17 s,
+  or 14.5 ms per record.
+- The matched split-1 stage--scale quadratic baseline, single-output FMRVR,
+  original 17-predictor point-wise FMRVR, and revised time-aware FMRVR obtain
+  mean R2 values of 0.815, 0.882, 0.882, and 0.901, respectively.
 
 Scope retained for future extensions:
 
-- leave-one-scale-out transfer checks for extrapolation to an unseen scale;
 - matched RF, SVR, plain ELM, or Task 2 ELM-IGWO comparisons if a future study
-  is intended to rank algorithms under the final 17-predictor contract.
+  is intended to rank algorithms under the final 18-predictor contract.
 
-The present manuscript limits its claim to scale-stratified interpolation and
-does not use unmatched comparator pilots to establish superiority. The primary
-submission draft has been converted to the Infrastructures template.
+Leave-one-scale-out checks are complete. Their normalized median R2 values are
+0.574, 0.813, 0.727, and 0.616 at scale factors 0.25, 0.50, 1.00, and 1.50.
+Boundary transfer remains unreliable, so the manuscript limits its main claim
+to unseen realizations at represented scales and does not use unmatched
+comparator pilots to establish superiority.
 
 Rejected global-peak, response-family, and other development pilots remain
 separate from production evidence.

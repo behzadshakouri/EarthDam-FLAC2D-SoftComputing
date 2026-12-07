@@ -1,4 +1,4 @@
-function generate_task4_pointwise_fmrvr_figures(outputDir)
+function generate_task4_pointwise_fmrvr_figures(outputDir,resultsDir)
 %GENERATE_TASK4_POINTWISE_FMRVR_FIGURES Paper figures from final results.
 analysisDir = fileparts(mfilename('fullpath'));
 root = fileparts(analysisDir);
@@ -8,13 +8,18 @@ if nargin < 1 || isempty(outputDir)
 end
 if ~exist(outputDir, 'dir'), mkdir(outputDir); end
 
-resultsDir = fullfile(cfg.results_dir, 'scale_aware', 'production');
-outer = readtable(fullfile(resultsDir, 'pointwise_fmrvr_outer_metrics.csv'));
-perOutput = readtable(fullfile(resultsDir, 'pointwise_fmrvr_per_output.csv'));
-byPoint = readtable(fullfile(resultsDir, 'pointwise_fmrvr_point_summary.csv'));
-byResponse = readtable(fullfile(resultsDir, 'pointwise_fmrvr_response_summary.csv'));
-byScale = readtable(fullfile(resultsDir, 'pointwise_fmrvr_scale_summary.csv'));
-saved = load(fullfile(resultsDir, 'pointwise_fmrvr_split1.mat'), 'splitOne');
+if nargin < 2 || isempty(resultsDir)
+    resultsDir = fullfile(cfg.results_dir, 'scale_aware', 'production');
+    stem = 'pointwise_fmrvr';
+else
+    stem = 'time_augmented';
+end
+outer = readtable(fullfile(resultsDir, [stem '_outer_metrics.csv']));
+perOutput = readtable(fullfile(resultsDir, [stem '_per_output.csv']));
+byPoint = readtable(fullfile(resultsDir, [stem '_point_summary.csv']));
+byResponse = readtable(fullfile(resultsDir, [stem '_response_summary.csv']));
+byScale = readtable(fullfile(resultsDir, [stem '_scale_summary.csv']));
+saved = load(fullfile(resultsDir, [stem '_split1.mat']), 'splitOne');
 s = saved.splitOne;
 
 symbols = {'\Delta_x','\Delta_y','\sigma_{xx}','\sigma_{yy}', ...

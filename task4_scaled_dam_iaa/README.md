@@ -59,11 +59,11 @@ downstream modeling must use the mask.
 `analysis/build_task4_scale_aware_dataset.m` constructs the four-scale,
 750-record data set. It samples each record at 100 locations on the common
 20-s time grid, stores the response-specific admissibility masks, and keeps the
-70 outputs in point-major order (`P1R1` through `P10R7`). Its 17 predictors are
-14 material variables, water level, running PGA, and geometric scale in that
-order. Model fitting at each monitoring point uses rows admissible for all
-seven local responses, so a failed point does not remove valid rows at other
-points.
+70 outputs in point-major order (`P1R1` through `P10R7`). The revised model has
+18 predictors: 14 material variables, water level, running PGA, geometric
+scale, and elapsed time, in that order. Model fitting at each monitoring point
+uses rows admissible for all seven local responses, so a failed point does not
+remove valid rows at other points.
 
 The final architecture uses ten FMRVR models, one for each monitoring point;
 each model predicts the seven local responses together. FMRVR is fitted
@@ -89,15 +89,19 @@ of the complete ten-model, 70-output predictor. Use
 `run_task4_validated_workflow("artifacts")` to rebuild figures and
 `run_task4_validated_workflow("verify")` to check saved evidence.
 
-Ten repeated record-level, scale-stratified splits give mean R2 = 0.8842 +/-
-0.0042 for the final constrained multi-output FMRVR system. Mean nRMSE and
-nMAE are 0.0556 and 0.0371, mean a10 is 0.4698, and about 57 of 67 nonconstant
-outputs exceed R2 = 0.8.
-The reviewed numerical results are in `reference_results/`. The manuscript does not
-claim superiority over ELM-IGWO, RF, or SVR because those methods have not been
-rerun with identical masks, partitions, preprocessing, and tuning budgets.
-Leave-one-scale-out evaluation is likewise reserved for a separate transfer
-study. See `docs/IMPLEMENTATION_STATUS.md`.
+Ten repeated record-level, scale-stratified splits give mean R2 = 0.8997 +/-
+0.0028 for the revised constrained multi-output FMRVR system. Mean nRMSE and
+nMAE are 0.0518 and 0.0344, and about 61 of 67 nonconstant outputs exceed R2 =
+0.8. The complete private revision audit is under `results/revision_20261201/`;
+compact public evidence is under `reference_results/revision_20261201/`. The
+earlier 17-predictor submitted baseline remains preserved in
+`reference_results/`.
+
+Matched fixed-split comparisons include a stage--scale quadratic baseline and
+a single-output FMRVR benchmark. Leave-one-scale-out tests are reported as a
+transfer limitation: the validated production claim concerns unseen
+realizations at the four represented scales, not unrestricted prediction at an
+absent scale. See `docs/IMPLEMENTATION_STATUS.md`.
 
 The adapted FMRVR solver's BSD license is retained under `third_party/`; see
 `THIRD_PARTY_NOTICES.md`.

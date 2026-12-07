@@ -1,0 +1,2 @@
+method,outputs,mean_R2,median_R2,mean_nRMSE,mean_nMAE,outputs_R2_ge_08
+Stage-scale quadratic baseline,67,0.81505705378011,0.868823024457011,0.0746237770149353,0.0504997212316117,51

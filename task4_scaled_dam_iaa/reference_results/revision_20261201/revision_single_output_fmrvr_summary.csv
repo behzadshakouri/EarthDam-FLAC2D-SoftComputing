@@ -1,0 +1,2 @@
+method,outputs,mean_R2,median_R2,mean_nRMSE,mean_nMAE,outputs_R2_ge_08,runtime_s
+Matched single-output FMRVR,67,0.88220149666552,0.883192668324774,0.0553902471105387,0.0370810944480828,57,257.024406

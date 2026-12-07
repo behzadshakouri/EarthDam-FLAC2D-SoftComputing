@@ -1,0 +1,18 @@
+predictor,zone,unit,sampling_definition,declared_min,declared_max,sample_min,sample_max,sample_mean
+density_core,Core,kg/m^3,Truncated normal; correlated Latin hypercube sample,1300,1800,1301.71264648438,1786.13073730469,1506.30939046224
+density_shell,Shell,kg/m^3,Truncated normal; correlated Latin hypercube sample,1400,1900,1401.4287109375,1889.14208984375,1608.17544775391
+density_filter,Filter,kg/m^3,Truncated normal; correlated Latin hypercube sample,1300,1900,1301.80224609375,1818.1826171875,1506.98614208984
+density_drainage,Drainage,kg/m^3,Truncated normal; correlated Latin hypercube sample,1400,2000,1441.02136230469,1998.60681152344,1785.15869140625
+modulus_core,Core,Pa,Truncated normal; correlated Latin hypercube sample,8000000,50000000,8027953.5,33727808,16378093.5546667
+modulus_shell,Shell,Pa,Truncated normal; correlated Latin hypercube sample,40000000,200000000,40302868,199443344,122996324.597333
+modulus_drainage,Drainage,Pa,Truncated normal; correlated Latin hypercube sample,40000000,200000000,40253444,191128224,91130939.712
+modulus_alluvium,Alluvium foundation,Pa,Truncated normal; correlated Latin hypercube sample,200000000,2000000000,200897856,998151744,479817273.856
+poisson_core,Core,-,Truncated normal; correlated Latin hypercube sample,0.25,0.35,0.250031411647797,0.349951714277267,0.299953044692675
+cohesion_core,Core,Pa,Truncated normal; correlated Latin hypercube sample,10000,100000,10002.205078125,48399.4375,25419.3918229167
+friction_shell,Shell,degree,Truncated normal; correlated Latin hypercube sample,36,45,36.0104637145996,44.9897842407227,40.4517576039632
+friction_filter,Filter,degree,Truncated normal; correlated Latin hypercube sample,27,36,27.0034065246582,35.9665565490723,31.227363146464
+friction_drainage,Drainage,degree,Truncated normal; correlated Latin hypercube sample,30,40,30.0054683685303,39.9958114624023,34.9964691848755
+friction_alluvium,Alluvium foundation,degree,Truncated normal; correlated Latin hypercube sample,20,46,20.1374435424805,45.8884162902832,33.0008597462972
+water_level_m,Reservoir boundary,m,Uniform relative reservoir level from 0.5H to 1.0H,NaN,NaN,8.47294330596924,98.6981658935547,41.4608731562297
+scale_factor,Geometry,-,Discrete prescribed scale,0.25,1.5,0.25,1.5,0.85
+relative_water_level,Reservoir boundary,-,Derived water-level-to-dam-height ratio,0.5,1,0.50075775384903,0.998671412467957,0.744216544628143

@@ -1,0 +1,6 @@
+scale_factor,records,mean_repeated_transitions,mean_unique_PGA_values,median_longest_plateau_rows
+0.25,150,75,25,11
+0.5,150,75,25,11
+1,300,75,25,11
+1.5,150,75,25,11
+NaN,750,75,25,11

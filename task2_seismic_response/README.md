@@ -173,6 +173,10 @@ See `docs/PIPELINE.md`, `docs/AGGREGATE_AND_SPLIT_AUDIT.md`,
 `docs/MODEL_PARITY_AUDIT.md`, `docs/FAILURE_SCREENING.md`, and
 `docs/REVIEWER_READINESS.md`.
 
+The separate Applied Soft Computing Revision 2 checks and their data-provenance
+audit are described in `revision2/README.md`. They retain the original
+production outputs and should not be read as external validation.
+
 ## License and citation
 
 Project-authored code is released under the MIT license. Bundled third-party
