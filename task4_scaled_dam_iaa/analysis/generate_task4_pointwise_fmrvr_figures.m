@@ -123,6 +123,8 @@ export_pair(f,outputDir,'task4_scale_performance'); close(f);
 % Task 2-style all-70 observed-versus-predicted grid with manual axes so
 % the 70 panels remain large and nearly square in the manuscript.
 plot_all70_task2_style(s,perOutput,symbols,[.55 .28 .68],blue,green,outputDir);
+plot_all70_half(s,perOutput,symbols,[.55 .28 .68],blue,green,outputDir,1,5);
+plot_all70_half(s,perOutput,symbols,[.55 .28 .68],blue,green,outputDir,6,10);
 end
 
 function export_pair(f,folder,name)
@@ -130,6 +132,76 @@ function export_pair(f,folder,name)
 % letter-size PDF canvas around a landscape plot.
 exportgraphics(f,fullfile(folder,[name '.pdf']),'ContentType','vector');
 exportgraphics(f,fullfile(folder,[name '.png']),'Resolution',300);
+end
+
+function plot_all70_half(s,perOutput,symbols,pointColor,blue,green,outputDir,firstPoint,lastPoint)
+% Divide the complete grid into two full-page, 35-output panels.
+rng(4);
+f=figure('Visible','off','Color','w','Renderer','opengl','Position',[20 20 1200 1700]);
+left=.090;right=.020;bottom=.075;top=.065;hgap=.018;vgap=.028;
+tileW=(1-left-right-6*hgap)/7;
+tileH=(1-bottom-top-4*vgap)/5;
+units={'[m]','[m]','[Pa]','[Pa]','[Pa]','[-]','[-]'};
+for point=firstPoint:lastPoint
+    for response=1:7
+        output=(point-1)*7+response;
+        pos=[left+(response-1)*(tileW+hgap),bottom+(lastPoint-point)*(tileH+vgap),tileW,tileH];
+        ax=axes(f,'Position',pos);hold(ax,'on');box(ax,'on');
+        observed=double(s.observations{point}(:,response));
+        predicted=double(s.predictions{point}(:,response));
+        rows=perOutput.output_column==output & ~perOutput.constant;
+        metricBackground='w';
+        if range(observed)<=1e-12
+            axis(ax,[0 1 0 1]);
+            set(ax,'Color',[.88 .88 .88],'XTick',[],'YTick',[]);
+            text(ax,.5,.5,'Constant reference','HorizontalAlignment','center', ...
+                'VerticalAlignment','middle','FontName','Arial','FontSize',9, ...
+                'Color',[.30 .30 .30]);
+            metricLabel='R^2=NA';metricBackground=[.88 .88 .88];
+        else
+            count=max(1,round(.25*numel(observed)));
+            take=randperm(numel(observed),count);
+            combined=[observed;predicted];high=prctile(combined,99.5);
+            if ~isfinite(high)||high<=0,high=max(combined);end
+            high=1.04*max(high,eps);
+            plot(ax,observed(take),predicted(take),'.','Color',pointColor,'MarkerSize',4);
+            plot(ax,[0 high],[0 high],'k--','LineWidth',1.25);
+            plot(ax,[0 high/2],[0 high],':','Color',blue,'LineWidth',1);
+            plot(ax,[0 high],[0 high/2],':','Color',green,'LineWidth',1);
+            axis(ax,[0 high 0 high]);
+            metricLabel=sprintf('R^2=%.2f',mean(perOutput.R2(rows)));
+        end
+        set(ax,'FontName','Arial','FontSize',9,'TickLength',[.025 .025]);
+        xtickformat(ax,'%.2g'); ytickformat(ax,'%.2g');
+        % Both axes use the same range; omit redundant y labels after the
+        % first column so neighboring print-size panels do not collide.
+        if response>1, set(ax,'YTickLabel',[]); end
+        if response==1
+            ylabel(ax,sprintf('P%d',point),'FontSize',11,'FontWeight','bold');
+        end
+        annotation(f,'textbox',[pos(1)+tileW-.055 pos(2)+tileH-.024 .053 .020], ...
+            'String',metricLabel,'EdgeColor','none','BackgroundColor',metricBackground,'Margin',.1, ...
+            'HorizontalAlignment','right','VerticalAlignment','middle','FontName','Arial','FontSize',9);
+    end
+end
+for response=1:7
+    x=left+(response-1)*(tileW+hgap);
+    annotation(f,'textbox',[x .925 tileW .035], ...
+        'String',sprintf('%s %s',symbols{response},units{response}), ...
+        'Interpreter','tex','EdgeColor','none','HorizontalAlignment','center', ...
+        'FontName','Arial','FontSize',12,'FontWeight','bold');
+end
+annotation(f,'textbox',[left,.005,1-left-right,.035],'String','FLAC2D reference', ...
+    'EdgeColor','none','HorizontalAlignment','center','FontSize',14,'FontName','Arial');
+labelAxes=axes(f,'Position',[0 0 1 1],'Visible','off','HitTest','off');
+text(labelAxes,.010,bottom+(1-bottom-top)/2,'Point-wise FMRVR prediction', ...
+    'Rotation',90,'HorizontalAlignment','center','VerticalAlignment','middle', ...
+    'FontSize',14,'FontName','Arial');
+drawnow;
+name=sprintf('task4_all70_observed_predicted_P%d_P%d',firstPoint,lastPoint);
+exportgraphics(f,fullfile(outputDir,[name '.png']),'Resolution',300);
+exportgraphics(f,fullfile(outputDir,[name '.pdf']),'ContentType','image');
+close(f);
 end
 
 function plot_all70_task2_style(s,perOutput,symbols,pointColor,blue,green,outputDir)
