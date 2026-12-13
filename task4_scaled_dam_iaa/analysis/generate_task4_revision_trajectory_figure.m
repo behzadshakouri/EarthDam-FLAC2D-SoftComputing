@@ -38,7 +38,9 @@ function plot_response(ax,time,observed,predicted,ytext,tag,showLegend)
 plot(ax,time,observed,'Color',[.15 .15 .15],'LineWidth',1.7);hold(ax,'on');
 plot(ax,time,predicted,'--','Color',[.82 .32 .18],'LineWidth',1.7);grid(ax,'on');
 xlabel(ax,'Elapsed time (s)');ylabel(ax,ytext,'Interpreter','tex');panel(ax,tag);
-if showLegend,legend(ax,{'FLAC2D','FMRVR'},'Location','best','Box','off');end
+% These cumulative envelopes occupy the upper-right area; keep the key in
+% the empty lower-right portion instead of MATLAB's variable "best" placement.
+if showLegend,legend(ax,{'FLAC2D','FMRVR'},'Location','southeast','Box','off');end
 end
 
 function panel(ax,tag)
